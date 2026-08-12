@@ -2,7 +2,7 @@
 # Run this ON THE MAC. Installs the clipboard server, starts it at login, and
 # makes sure SSH forwards the port to the dev VM.
 #
-#   git clone https://github.com/YOURNAME/clip-bridge ~/clip-bridge \
+#   git clone https://github.com/MahinAshraful/clip-bridge ~/clip-bridge \
 #     && bash ~/clip-bridge/install-mac.sh my-vm.example.com
 #
 # The host argument must match how you SSH in -- it keys the ~/.ssh/config

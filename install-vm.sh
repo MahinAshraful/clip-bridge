@@ -3,7 +3,7 @@
 # wires it into whichever coding agents you have. Pair it with install-mac.sh
 # on your Mac.
 #
-#   git clone https://github.com/YOURNAME/clip-bridge ~/clip-bridge \
+#   git clone https://github.com/MahinAshraful/clip-bridge ~/clip-bridge \
 #     && bash ~/clip-bridge/install-vm.sh
 set -euo pipefail
 
@@ -65,7 +65,7 @@ fi
 cat <<DONE
 
 Done. On your Mac, if you haven't already:
-  git clone <this repo> ~/clip-bridge
+  git clone https://github.com/MahinAshraful/clip-bridge ~/clip-bridge
   bash ~/clip-bridge/install-mac.sh <the host you type after ssh>
 
 Then reconnect your SSH session, copy a screenshot (Cmd+Ctrl+Shift+4), and run

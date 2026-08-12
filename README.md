@@ -27,7 +27,7 @@ Two halves. Clone this repo on both machines.
 
 **On the remote box:**
 
-    git clone https://github.com/YOURNAME/clip-bridge ~/clip-bridge
+    git clone https://github.com/MahinAshraful/clip-bridge ~/clip-bridge
     bash ~/clip-bridge/install-vm.sh
 
 Installs `clipimg` and `codex-clip` to `~/.local/bin`, and wires up whichever
@@ -35,7 +35,7 @@ of Claude Code / Codex it finds.
 
 **On the Mac:**
 
-    git clone https://github.com/YOURNAME/clip-bridge ~/clip-bridge
+    git clone https://github.com/MahinAshraful/clip-bridge ~/clip-bridge
     bash ~/clip-bridge/install-mac.sh my-vm.example.com
 
 Pass the host exactly as you type it to `ssh`. The script copies the server to
