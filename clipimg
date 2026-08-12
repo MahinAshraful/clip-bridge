@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Pull the image on the Mac's clipboard down to this VM and print its path.
+# Needs mac-clipboard-server.py running on the Mac and an SSH RemoteForward
+# for $CLIPIMG_PORT -- see ~/clip-bridge/README.md.
+set -euo pipefail
+
+PORT="${CLIPIMG_PORT:-18765}"
+DIR="${CLIPIMG_DIR:-/tmp/clipimg}"
+mkdir -p "$DIR"
+
+out="$DIR/clip-$(date +%Y%m%d-%H%M%S).png"
+status=$(curl -sS --noproxy '*' -o "$out" -w '%{http_code}' --max-time 10 \
+    "http://127.0.0.1:$PORT/clip.png" 2>/dev/null || echo 000)
+
+case "$status" in
+    200)
+        # Keep the directory from growing without bound.
+        ls -1t "$DIR"/clip-*.png 2>/dev/null | tail -n +21 | xargs -r rm -f
+        echo "$out"
+        ;;
+    404)
+        rm -f "$out"
+        echo "clipimg: no image on the Mac's clipboard (copy a screenshot first)" >&2
+        exit 1
+        ;;
+    *)
+        rm -f "$out"
+        echo "clipimg: can't reach the clipboard bridge on 127.0.0.1:$PORT" >&2
+        echo "  - is mac-clipboard-server.py running on the Mac?" >&2
+        echo "  - does this SSH session have 'RemoteForward $PORT 127.0.0.1:$PORT'? (reconnect after editing ~/.ssh/config)" >&2
+        echo "  - did an agent run this inside a sandbox? a sandboxed command gets its own network namespace, where the tunnel's listener doesn't exist" >&2
+        exit 2
+        ;;
+esac

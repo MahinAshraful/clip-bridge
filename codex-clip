@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Start a Codex session with the Mac's clipboard image already attached.
+#   codex-clip                    -> attach the image, no prompt
+#   codex-clip "why is this off?" -> attach the image with a prompt
+# Mid-session, ask Codex to look at your clipboard instead; the `clip` skill
+# in ~/.codex/skills/clip handles it.
+set -euo pipefail
+
+# clipimg prints the saved path, or explains itself on stderr and exits non-zero,
+# in which case set -e stops us before launching Codex with a bad path.
+image="$(clipimg)"
+
+exec codex -i "$image" "$@"
